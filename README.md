@@ -39,11 +39,19 @@ Running as two notebooks avoids re-downloading all 166 matches (~10–15 min) wh
    - `processed/decision_points_raw_r5m_w3s_cd0s.parquet` (raw reference for ablation)
    - `processed/sensitivity/decision_points_r{3,5,7}m_w{2,3,5}s_cd2s.parquet` (all 9 sensitivity datasets)
 
-### Step 2: Run Notebook 02 (Baseline vs. Enriched 360 Modeling, SHAP & Sensitivity)
-1. Create a second Kaggle notebook and upload `notebooks/02_modeling_sensitivity_and_interpretation.ipynb`.
-2. Click **+ Add Input → Your Work** and attach your saved **Notebook 01** output (Notebook 02 automatically locates the Parquet files in `/kaggle/input/**`).
-3. Enable **Internet = ON** (for `pip install mplsoccer`) and click **Save Version → Save & Run All** (~2 min).
-4. All tables (Baseline PDF vs. Enriched 360 CV & LOTO, feature-engineering lift, ablations, VIF, Odds Ratios, Permutation Importance, TreeSHAP, `3×3` sensitivity) and publication-ready plots are saved under `/kaggle/working/outputs/modeling/`.
+### Step 2: Run Notebook 02 (Final-Phase Modeling, Tuning, Recalibration, Lift, Subgroups & 360 Case Studies)
+1. Create (or update) your second Kaggle notebook and upload `notebooks/02_modeling_sensitivity_and_interpretation.ipynb`.
+2. Click **+ Add Input → Your Work** and attach your already-saved **Notebook 01 v2** output (**no need to re-run Notebook 01!** Notebook 02 automatically locates the Parquet files and cached 360 frames in `/kaggle/input/**`).
+3. Enable **Internet = ON** (for `pip install mplsoccer statsbombpy`) and click **Save Version → Save & Run All** (~2–3 min).
+4. All Final-Phase tables & plots are saved under `/kaggle/working/outputs/modeling/`:
+   - Baseline PDF vs. Enriched 360 CV & LOTO + **match-grouped hyperparameter tuning** leaderboards (`XGBoost` & `HistGB`)
+   - **Post-hoc calibration** (`Platt/Sigmoid` & `Isotonic`, verifying balanced Brier recovery)
+   - **VIF-pruned Enriched LogReg** (`VIF < 3` before-vs-after audit + 95% CI Odds Ratios)
+   - OOF Permutation Importance & TreeSHAP (beeswarm + 2×2 spatial dependence)
+   - **Conditional tactical subgroups** & **late-game (`>75'`) interaction test**
+   - **Coach-friendly Top-k lift & 10-decile risk gains chart**
+   - **3 real StatsBomb 360 freeze-frame case studies** (`mplsoccer` + local SHAP)
+   - `mplsoccer` actual vs. predicted vs. residual pitch maps + `3×3` sensitivity heatmaps
 
 ## Running Locally
 
